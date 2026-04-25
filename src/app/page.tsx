@@ -15,11 +15,11 @@ export default function Home() {
   );
 
   return (
-    <div className="min-h-full flex-1 bg-zinc-50 px-4 py-10 font-sans text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+    <div className="min-h-full flex-1 px-4 py-10 font-sans">
       <main className="mx-auto flex w-full max-w-4xl flex-col gap-8">
         <header className="flex flex-col gap-2">
           <h1 className="text-4xl font-semibold tracking-tight">pieometry</h1>
-          <p className="text-zinc-600 dark:text-zinc-400">
+          <p className="text-ink-muted">
             A pizza dough calculator. Enter your batch and get exact gram amounts per ball and for
             the whole dough.
           </p>
@@ -66,7 +66,7 @@ function Form({
   onProofingTimeChange,
 }: FormProps) {
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="flex flex-col gap-4 rounded-2xl border border-line bg-card p-6">
       <h2 className="text-lg font-semibold">Ingredients</h2>
 
       <NumberInput
@@ -114,7 +114,7 @@ interface NumberInputProps {
 function NumberInput({ label, value, onChange, min, max, step }: NumberInputProps) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{label}</span>
+      <span className="text-sm font-medium text-ink-muted">{label}</span>
       <input
         type="number"
         value={value}
@@ -127,7 +127,7 @@ function NumberInput({ label, value, onChange, min, max, step }: NumberInputProp
             onChange(next);
           }
         }}
-        className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-base outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-zinc-50"
+        className="rounded-lg border border-line bg-card px-3 py-2 text-base text-ink outline-none focus:border-accent"
       />
     </label>
   );
@@ -141,12 +141,12 @@ interface ResultsProps {
 
 function Results({ result }: ResultsProps) {
   return (
-    <div className="flex flex-col gap-6 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="flex flex-col gap-6 rounded-2xl border border-line bg-card p-6">
       <div className="flex flex-col gap-1">
         <h2 className="text-lg font-semibold">Proofing</h2>
-        <p className="text-zinc-600 dark:text-zinc-400">
-          {result.proofingTime} h at{' '}
-          <span className="font-medium">{result.proofingPlace}</span> temperature
+        <p className="text-ink-muted">
+          {result.proofingTime} h at <span className="font-medium text-ink">{result.proofingPlace}</span>{' '}
+          temperature
         </p>
       </div>
 
@@ -185,16 +185,14 @@ interface BreakdownProps {
 function Breakdown({ title, rows }: BreakdownProps) {
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-        {title}
-      </h3>
+      <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-muted">{title}</h3>
       <ul className="flex flex-col gap-1">
         {rows.map((row) => (
           <li
             key={row.label}
-            className="flex items-baseline justify-between border-b border-dashed border-zinc-200 py-1 text-sm last:border-b-0 dark:border-zinc-800"
+            className="flex items-baseline justify-between border-b border-dashed border-line py-1 text-sm last:border-b-0"
           >
-            <span className="text-zinc-700 dark:text-zinc-300">{row.label}</span>
+            <span className="text-ink">{row.label}</span>
             <span className="font-mono tabular-nums">{round5(row.value)} g</span>
           </li>
         ))}
