@@ -69,21 +69,21 @@ function Form({
     <div className="flex flex-col gap-4 rounded-2xl border border-line bg-card p-6">
       <h2 className="text-lg font-semibold">Ingredients</h2>
 
-      <NumberInput
+      <Stepper
         label="Dough balls"
         value={doughBalls}
         onChange={onDoughBallsChange}
         min={1}
         step={1}
       />
-      <NumberInput
+      <Stepper
         label="Flour per ball (g)"
         value={flour}
         onChange={onFlourChange}
         min={1}
         step={5}
       />
-      <NumberInput
+      <Stepper
         label="Hydration (%)"
         value={hydration}
         onChange={onHydrationChange}
@@ -91,7 +91,7 @@ function Form({
         max={100}
         step={1}
       />
-      <NumberInput
+      <Stepper
         label="Proofing time (hours)"
         value={proofingTime}
         onChange={onProofingTimeChange}
@@ -102,7 +102,7 @@ function Form({
   );
 }
 
-interface NumberInputProps {
+interface StepperProps {
   label: string;
   value: number;
   onChange: (v: number) => void;
@@ -111,24 +111,59 @@ interface NumberInputProps {
   step?: number;
 }
 
-function NumberInput({ label, value, onChange, min, max, step }: NumberInputProps) {
+function Stepper({ label, value, onChange, min, max, step = 1 }: StepperProps) {
+  const clamp = (n: number) => {
+    if (min !== undefined && n < min) {
+      return min;
+    }
+    if (max !== undefined && n > max) {
+      return max;
+    }
+    return n;
+  };
+
+  const decrement = () => onChange(clamp(value - step));
+  const increment = () => onChange(clamp(value + step));
+  const atMin = min !== undefined && value <= min;
+  const atMax = max !== undefined && value >= max;
+
   return (
     <label className="flex flex-col gap-1.5">
       <span className="text-sm font-medium text-ink-muted">{label}</span>
-      <input
-        type="number"
-        value={value}
-        min={min}
-        max={max}
-        step={step}
-        onChange={(e) => {
-          const next = Number(e.target.value);
-          if (Number.isFinite(next)) {
-            onChange(next);
-          }
-        }}
-        className="rounded-lg border border-line bg-card px-3 py-2 text-base text-ink outline-none focus:border-accent"
-      />
+      <div className="flex items-stretch overflow-hidden rounded-lg border border-line bg-card focus-within:border-accent">
+        <button
+          type="button"
+          onClick={decrement}
+          disabled={atMin}
+          aria-label={`Decrease ${label}`}
+          className="flex w-10 items-center justify-center border-r border-line text-lg text-ink-muted transition-colors hover:bg-card-muted hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-card disabled:hover:text-ink-muted"
+        >
+          −
+        </button>
+        <input
+          type="number"
+          value={value}
+          min={min}
+          max={max}
+          step={step}
+          onChange={(e) => {
+            const next = Number(e.target.value);
+            if (Number.isFinite(next)) {
+              onChange(clamp(next));
+            }
+          }}
+          className="flex-1 bg-transparent px-3 py-2 text-center text-base text-ink outline-none"
+        />
+        <button
+          type="button"
+          onClick={increment}
+          disabled={atMax}
+          aria-label={`Increase ${label}`}
+          className="flex w-10 items-center justify-center border-l border-line text-lg text-ink-muted transition-colors hover:bg-card-muted hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-card disabled:hover:text-ink-muted"
+        >
+          +
+        </button>
+      </div>
     </label>
   );
 }
