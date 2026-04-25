@@ -12,7 +12,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --canvas: #1c1611;
     --card: #27201a;
     --card-muted: #211a14;
@@ -22,6 +22,17 @@
     --accent: #f59e0b;
     --accent-hover: #fbbf24;
   }
+}
+
+[data-theme="dark"] {
+  --canvas: #1c1611;
+  --card: #27201a;
+  --card-muted: #211a14;
+  --line: #3a2f24;
+  --ink: #f5ead4;
+  --ink-muted: #a89978;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
 }
 
 @theme inline {
@@ -43,6 +54,7 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
+/* Hide native number-input spinners — Stepper provides custom +/− controls. */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
   -webkit-appearance: none;
