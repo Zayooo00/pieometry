@@ -32,7 +32,7 @@ export function Stepper({ label, value, onChange, min, max, step = 1 }: StepperP
           onClick={() => onChange(clamp(value - step))}
           disabled={atMin}
           aria-label={`Decrease ${label}`}
-          className="flex w-10 items-center justify-center border-r border-line text-lg text-ink-muted transition-colors hover:bg-card-muted hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-card disabled:hover:text-ink-muted"
+          className="flex w-10 shrink-0 items-center justify-center border-r border-line text-lg text-ink-muted transition-colors hover:bg-card-muted hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-card disabled:hover:text-ink-muted"
         >
           −
         </button>
@@ -48,14 +48,14 @@ export function Stepper({ label, value, onChange, min, max, step = 1 }: StepperP
               onChange(clamp(next));
             }
           }}
-          className="flex-1 bg-transparent px-3 py-2 text-center text-base text-ink outline-none"
+          className="w-full min-w-0 flex-1 bg-transparent px-3 py-2 text-center text-base text-ink outline-none"
         />
         <button
           type="button"
           onClick={() => onChange(clamp(value + step))}
           disabled={atMax}
           aria-label={`Increase ${label}`}
-          className="flex w-10 items-center justify-center border-l border-line text-lg text-ink-muted transition-colors hover:bg-card-muted hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-card disabled:hover:text-ink-muted"
+          className="flex w-10 shrink-0 items-center justify-center border-l border-line text-lg text-ink-muted transition-colors hover:bg-card-muted hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-card disabled:hover:text-ink-muted"
         >
           +
         </button>
