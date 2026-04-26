@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { clamp } from '@/lib/clamp';
 import { cn } from '@/lib/cn';
 
 interface StepperProps {
@@ -37,16 +38,6 @@ function StepButton({ onClick, disabled, ariaLabel, className, children }: StepB
 export function Stepper({ label, value, onChange, min, max, step = 1 }: StepperProps) {
   const [draft, setDraft] = useState<string | null>(null);
 
-  const clamp = (n: number): number => {
-    if (min !== undefined && n < min) {
-      return min;
-    }
-    if (max !== undefined && n > max) {
-      return max;
-    }
-    return n;
-  };
-
   const atMin = min !== undefined && value <= min;
   const atMax = max !== undefined && value >= max;
 
@@ -62,7 +53,7 @@ export function Stepper({ label, value, onChange, min, max, step = 1 }: StepperP
 
   const handleBlur = () => {
     setDraft(null);
-    onChange(clamp(value));
+    onChange(clamp(value, min, max));
   };
 
   return (
@@ -70,7 +61,7 @@ export function Stepper({ label, value, onChange, min, max, step = 1 }: StepperP
       <label htmlFor={label} className="text-sm font-medium text-ink-muted">{label}</label>
       <div className="flex items-stretch overflow-hidden rounded-lg border border-line bg-card focus-within:border-accent">
         <StepButton
-          onClick={() => onChange(clamp(value - step))}
+          onClick={() => onChange(clamp(value - step, min, max))}
           disabled={atMin}
           ariaLabel={`Decrease ${label}`}
           className="border-r"
@@ -89,7 +80,7 @@ export function Stepper({ label, value, onChange, min, max, step = 1 }: StepperP
           className="w-full min-w-0 flex-1 bg-transparent px-3 py-2 text-center text-base text-ink outline-none"
         />
         <StepButton
-          onClick={() => onChange(clamp(value + step))}
+          onClick={() => onChange(clamp(value + step, min, max))}
           disabled={atMax}
           ariaLabel={`Increase ${label}`}
           className="border-l"
